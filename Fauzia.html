@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tahiru Fauzia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reuse the same styles from your main CSS */
+        :root {
+            --primary: #8B6B4A;
+            --primary-dark: #6B4F32;
+            --secondary: #D4C1A6;
+            --accent: #A88C5E;
+            --light: #F5F1EB;
+            --dark: #3E3A35;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Project Details Styles */
+        .project-header {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .project-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .project-header p.subtitle {
+            font-size: 1.2rem;
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .project-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin: 60px 0;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-gallery img {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .project-gallery img:hover {
+            transform: scale(1.02);
+        }
+
+        .main-image {
+            grid-column: span 1;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h2 {
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .project-info p {
+            margin-bottom: 20px;
+        }
+
+        .project-meta {
+            margin-top: 30px;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .meta-icon {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            min-width: 30px;
+        }
+
+        .craftsman-profile {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 60px 0;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .craftsman-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--secondary);
+        }
+
+        .craftsman-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .craftsman-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .craftsman-title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .back-to-portfolio {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .back-to-portfolio a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .back-to-portfolio a:hover {
+            text-decoration: underline;
+        }
+
+        .back-to-portfolio i {
+            margin-right: 8px;
+        }
+
+        @media (max-width: 992px) {
+            .project-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .craftsman-profile {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .craftsman-img {
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-image {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (same as main page) -->
+    
+
+    <!-- Project Details -->
+    <div class="container">
+        <div class="project-header">
+            <h1>Chef</h1>
+            <p class="subtitle">Welcome to My Kitchen</p>
+        </div>
+
+        <div class="project-details">
+            <div class="project-gallery">
+                <img src="IMAGES/Fauzia2.jpeg" alt="" class="main-image">
+                <img src="IMAGES/Fauzia1.jpeg" alt="">
+                <img src="IMAGES/Fauzia3.jpeg" alt="">
+                <img src="IMAGES/Fauzia4.jpeg" alt="">
+            </div>
+
+            <div class="project-info">
+                <div class="craftsman-img">
+                <img src="IMAGES/Fauzia.jpg" alt="Michael Carter">
+            </div>
+            <div class="craftsman-info">
+                <h3>Tahiru Fauzia</h3>
+                <span class="craftsman-title">Chef</span>
+                <p>Hi there! I’m Chef Tahiru Fauzia, and for the past two years, I’ve been turning fresh ingredients into unforgettable meals. Cooking isn’t just what I do—it’s what I love. Every dish I prepare is a blend of passion, precision, and flavor that speaks for itself.
+If you're looking for delicious, home-style cooking with a creative twist, you’ve come to the right place. Whether it’s a cozy dinner, a special event, or weekly meal prep, I bring warmth and taste to every bite. My specialties range from rich stews and grilled favorites to vibrant vegetarian plates—all made with care and tailored to your preferences.
+</p>
+<p>Available for:
+ Private dinners and family gatherings, Birthday parties and celebrations, Corporate lunches and team events, Wedding receptions and engagement parties, Holiday feasts and festive occasions, Weekly meal prep and home chef services .
+Let’s make your next meal something truly special. Book me today and experience food that’s made to be remembered.
+</p>
+            </div>
+                
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <strong>Contact:</strong> +233 594 052 756
+
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <strong>Location:</strong> Sunyani ,Fiapre
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <strong>Email:</strong> tahirufauzia61@gmail.com
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        
+            
+        <div class="back-to-portfolio">
+            <a href="index.html#portfolio"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        </div>
+    
+
+    <!-- Footer (same as main page) -->
+    <footer>
+        <div class="container">
+            <!-- Footer content from main page -->
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close menu when clicking a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    </script>
+</body>
+</html>
